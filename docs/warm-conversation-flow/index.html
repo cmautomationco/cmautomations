@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warm Conversation Flow</title>
+<meta name="claude:search" content="A bottom-to-top flowchart of a warm SMS and email conversation process, from finding a lead to signing a client. Each stage is a box with what to do, when to move up, and ready-to-copy text and email messages that adapt to the lead's niche. Side branches cover no reply, not now and not a fit. Can also be viewed left to right like a pipeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working sales playbook, plain and confident, for the person sending the messages.
+   IDEA: a ladder you climb, rung by rung, from "found a lead" at the bottom to "client signed" at the top.
+   PICTURE: the ladder itself: stacked boxes joined by up-arrows, each arrow labelled with what moves the lead up.
+   COLOUR and TYPE: deep nautical blue on white, black text, green only for the signed client; Figtree.
+   LAYOUT: compact header with niche + names, ladder left, sticky side branches right; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08131c);--ink:light-dark(#0b0f14,#e8eef3);--soft:light-dark(#5a6672,#9fb0bf);
+--blue:light-dark(#0a4f7e,#5fb3ea);--blue2:light-dark(#e8f2f9,#0f2534);--line:light-dark(#d5e3ee,#1d3a4f);--card:light-dark(#ffffff,#0c1c28);
+--green:light-dark(#00875a,#3ed39a);--green2:light-dark(#e6f7ef,#0b2a1f);--mark:light-dark(#fff1c2,#4a3c0a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{background:var(--blue);color:#fff;padding:clamp(22px,3vw,40px) max(5vw,16px) 22px}
+:root .top{--fg:#fff}
+.top h1{font-size:clamp(30px,4.4vw,48px);font-weight:800}
+.top p{margin:8px 0 18px;max-width:62ch;opacity:.9}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.ctl label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.ctl input,.ctl select{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:0;background:#fff;color:#0b0f14;width:min(210px,100%)}
+.seg{display:inline-flex;background:rgba(255,255,255,.15);border-radius:12px;padding:4px;gap:4px}
+.seg button{min-height:40px;border:0;border-radius:9px;padding:0 14px;background:none;color:#fff;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#0a4f7e}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:28px;padding:28px max(5vw,16px) 60px;max-width:1240px;margin:auto}
+.note{font-size:13px;color:var(--soft);margin:0 0 14px}
+/* the ladder */
+.lad{display:flex;flex-direction:column-reverse}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 18px 14px;position:relative}
+.card.goal{border-color:var(--green);background:var(--green2)}
+.card.start{border-color:var(--blue)}
+.hd{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.goal .num{background:var(--green)}
+.hd h2{font-size:21px;font-weight:800;margin-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;border:1.5px solid var(--blue);color:var(--blue);white-space:nowrap}
+.chip.t{border-color:var(--line);color:var(--soft)}
+.card p{margin:10px 0 0}
+.card ul{margin:8px 0 0;padding-left:20px}
+.card li{margin:3px 0}
+.stuck{font-size:14px;color:var(--soft);margin-top:10px}
+.stuck b{color:var(--ink)}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:36px;display:flex;align-items:center}
+.msg{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--blue2);padding:6px 6px 6px 12px;font-size:14px;font-weight:700}
+.mh button{min-height:36px;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);border-radius:8px;padding:0 12px;font-weight:700;cursor:pointer}
+.mb{padding:10px 12px;white-space:pre-wrap;font-size:15px;overflow-wrap:anywhere}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px}
+.niches{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.niches button{min-height:40px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:0 12px;cursor:pointer;font-size:14px}
+.niches button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.nd{margin-top:10px;background:var(--blue2);border-radius:12px;padding:10px 12px;font-size:15px}
+.nd div{margin:3px 0}
+/* arrows between boxes */
+.arr{display:flex;flex-direction:column;align-items:center;padding:6px 0;color:var(--blue)}
+.arr svg{width:22px;height:34px}
+.arr span{font-size:13px;font-weight:600;text-align:center;max-width:44ch;background:var(--bg);padding:0 6px}
+/* left-to-right view */
+.h .lad{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;align-items:stretch}
+.h .card{flex:none;width:min(340px,82vw);scroll-snap-align:start}
+.h .arr{flex:none;width:110px;justify-content:flex-start;padding-top:70px}
+.h .arr svg{transform:rotate(90deg)}
+.h .wrap{grid-template-columns:minmax(0,1fr)}
+.h aside{position:static}
+.nav{display:none;gap:8px;margin-bottom:10px}
+.h .nav{display:flex}
+.nav button{min-height:44px;min-width:44px;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;font-weight:800;cursor:pointer;padding:0 14px}
+/* branches */
+aside{position:sticky;top:16px;align-self:start;display:grid;gap:14px}
+aside h3{font-size:19px;font-weight:800}
+.br{border:2px dashed var(--line);border-radius:16px;padding:14px}
+.br .tag{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:800;margin-right:8px}
+.br h4{margin:0;font-size:17px;display:flex;align-items:center}
+.br p{margin:8px 0 0;font-size:15px}
+.br .back{font-size:14px;color:var(--blue);font-weight:700;margin-top:8px}
+.foot{font-size:13px;color:var(--soft);max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .2s}.lad .card:target{animation:glow 1.2s ease}@keyframes glow{from{box-shadow:0 0 0 6px var(--blue2)}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Warm conversation flow: lead to signed client</h1>
+  <p>Start at the bottom box and climb. Each arrow says what has to happen before you move up. Pick the lead's niche and fill in the names, and every text and email below updates.</p>
+  <div class="ctl">
+    <label>Their niche<select id="niche"></select></label>
+    <label>Their first name<input id="first" placeholder="Sam" autocomplete="off"></label>
+    <label>Their business<input id="biz" placeholder="Sam's Plumbing" autocomplete="off"></label>
+    <label>Your name<input id="me" placeholder="Your name" autocomplete="off"></label>
+    <div class="seg" role="group" aria-label="View">
+      <button id="vV" aria-pressed="true">Bottom to top</button>
+      <button id="vH" aria-pressed="false">Left to right</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main>
+    <p class="note">Highlighted words like <mark>{video link}</mark> are yours to fill in before sending.</p>
+    <div class="nav"><button id="pv" aria-label="Previous stage">←</button><button id="nx" aria-label="Next stage">→</button></div>
+    <div class="lad" id="lad"></div>
+  </main>
+  <aside>
+    <h3>Side branches</h3>
+    <div class="br"><h4><span class="tag">A</span>No reply</h4>
+      <p>Send up to three nudges: day 2, day 5, day 10. Each one is short and gives them an easy way to answer. Still nothing after day 10? Move them to branch B.</p>
+      <details><summary>Nudge messages</summary><div id="brA"></div></details>
+      <div class="back">Replies → go back to the box they were on</div></div>
+    <div class="br"><h4><span class="tag">B</span>Not now / gone quiet</h4>
+      <p>Long-term nurture. One useful message a month, never a pitch. Tag them in the CRM so the reminder comes round on its own.</p>
+      <details><summary>Monthly message</summary><div id="brB"></div></details>
+      <div class="back">Shows interest → back in at box 7</div></div>
+    <div class="br"><h4><span class="tag">C</span>Not a fit</h4>
+      <p>Close it kindly and leave the door open. Ask who they know. A warm intro from them puts the next lead straight in at box 4.</p>
+      <details><summary>Closing message</summary><div id="brC"></div></details>
+      <div class="back">Referral → new lead starts at box 4</div></div>
+  </aside>
+</div>
+<p class="foot">Version 1. Messages are starting drafts to sharpen as real replies come in. Timings are suggestions: go at the lead's pace.</p>
+
+<script>
+{
+const NICHES={
+ general:{l:'Any niche',notice:'How fast they reply, whether there is a booking link, and what reviews say about getting hold of them',pain:'enquiries that go cold before anyone gets back to them',fix:'an instant reply to every new enquiry with a link to book a time',hook:'what you have built'},
+ trades:{l:'Local services & trades',notice:'Reviews about slow replies, "call for a quote" with no booking, a mobile number as the only contact',pain:'missed calls while you are on the tools',fix:'an automatic text the second a call is missed, so the customer does not ring the next firm',hook:'the before-and-after photos of your recent jobs'},
+ coaching:{l:'Coaching & consulting',notice:'Good content but enquiries only by DM, no booking link in the bio',pain:'enquiries going cold in the DMs before a call gets booked',fix:'a booking link in your bio plus an instant reply that sends it to anyone who messages',hook:'the posts you have been sharing lately'},
+ fitness:{l:'Health & fitness',notice:'Free trial or consult offers, lots of comments but no clear next step',pain:'people asking about sessions and then going quiet',fix:'a short three-message follow-up after a first session so trial clients actually sign up',hook:'the client progress you have been sharing'},
+ beauty:{l:'Beauty & salon',notice:'"Book via DM", no deposits, posts about no-shows or last-minute gaps',pain:'no-shows and last-minute cancellations',fix:'a deposit at booking plus a reminder the day before where they reply C to confirm',hook:'the work on your page'},
+ hospitality:{l:'Hospitality & food',notice:'Bookings by phone or DM only, slow replies to event and group enquiries',pain:'bookings and enquiries scattered across calls, DMs and email',fix:'one inbox for everything and an instant reply with your booking link',hook:'the food photos on your page'},
+ ecommerce:{l:'E-commerce & products',notice:'No welcome email, no abandoned-basket follow-up, few repeat-purchase prompts',pain:'abandoned baskets and one-off buyers who never come back',fix:'a two-message abandoned-basket follow-up and a "running low?" reminder',hook:'your products'},
+ property:{l:'Real estate & property',notice:'Valuation forms with no instant reply, listings with slow viewing responses',pain:'valuation and viewing enquiries that do not get answered fast enough',fix:'an instant reply to every valuation request with a link to book a time',hook:'your recent listings'},
+ agency:{l:'Agency & creative',notice:'Strong portfolio, contact form only, no follow-up after enquiries',pain:'chasing leads and admin eating the time meant for client work',fix:'automatic follow-ups on every enquiry and a proposal that turns into an invoice on its own',hook:'your portfolio'},
+ software:{l:'Software & tech',notice:'Free trial sign-up with no onboarding emails, quiet social accounts',pain:'trial users who sign up and never come back',fix:'an onboarding sequence that reacts to what users do in their first seven days',hook:'your product'}
+};
+
+const S=[
+ {t:'Find the lead',time:'Day 0',ch:['Research'],cls:'start',
+  do:'Look where warm leads already are: people who have liked or commented on our content, referrals, past contacts, local Google Maps listings, Facebook groups and Instagram in the niche.',
+  list:['Check they are an active business (posted or reviewed in the last month)','Look for a sign they lose work: slow replies, no booking link, missed-call complaints','Add them to the CRM as a new lead, tagged with their niche and where you found them'],
+  up:'They are in the CRM with a niche tag',stuck:'C'},
+ {t:'Pick their niche lane',time:'Day 0',ch:['Research'],niche:true,
+  do:'Every niche cares about different things. Choose theirs so the conversation is about their world, not ours. This is where the flow branches.',
+  up:'You know their likely pain and one quick win for them'},
+ {t:'Warm up before you message',time:'Days 1–3',ch:['DM','Social'],
+  do:'Get on their radar first so your name is familiar when your first message lands.',
+  list:['Follow them on the platform they use most','Leave 2–3 real comments on their posts (specific, not "great post")','Reply to a story or share one of their posts if it fits'],
+  msgs:[{k:'Comment',x:'Love {hook}, {first}. You can tell the work is done properly.'}],
+  up:'They have seen your name at least twice',stuck:'A'},
+ {t:'First touch: open the conversation',time:'Day 3–4',ch:['SMS','Email','DM'],
+  do:'No pitch. Say something true and specific about them, then ask one easy question about how they work.',
+  msgs:[{k:'SMS / DM',x:'Hi {first}, it\'s {me}. I\'ve been following {biz} for a bit and really like {hook}. Quick question: are you the one who looks after new enquiries, or is that someone else?'},
+   {k:'Email',x:'Subject: Quick one about {biz}\n\nHi {first},\n\nI\'ve been following {biz} for a little while and {hook} stood out.\n\nI help {niche} businesses with the bit behind the scenes: how enquiries get answered and followed up. Not here to sell you anything today. I\'m just curious: how do most new enquiries come in for you at the moment?\n\nCheers,\n{me}'}],
+  up:'They reply',stuck:'A'},
+ {t:'Get them talking',time:'Same day as reply',ch:['SMS','Email','DM'],
+  do:'Listen more than you talk. Ask about their week, their busy times and what happens to enquiries when they are flat out. You are looking for one real problem in their words.',
+  list:['How do enquiries come in: calls, DMs, website, email?','What happens to ones that come in after hours or mid-job?','Roughly how many a week do they think slip through?'],
+  msgs:[{k:'SMS / DM',x:'That makes sense. When you\'re busy, what happens to the enquiries that come in? Do you get back to them the same day or does it depend?'},
+   {k:'Email',x:'Subject: Re: Quick one about {biz}\n\nThanks {first}, really helpful.\n\nOut of interest, when things get busy, what happens to the enquiries that come in? A lot of {niche} owners tell me {pain} is the thing that quietly costs them the most.\n\n{me}'}],
+  up:'They have named a problem',stuck:'A'},
+ {t:'Give value first',time:'1–2 days later',ch:['SMS','Email','Video'],
+  do:'Send one free, specific fix for the problem they named. A 2-minute screen recording made for them works best.',
+  msgs:[{k:'SMS / DM',x:'Had a thought after we spoke, {first}. A simple fix for {pain} is {fix}. I recorded a 2-minute video showing how it would look for {biz}: {video link}. No strings.'},
+   {k:'Email',x:'Subject: A 2-minute idea for {biz}\n\nHi {first},\n\nYou mentioned {pain}. Here\'s one thing that helps straight away: {fix}.\n\nI recorded a quick video showing how it would work for {biz}: {video link}\n\nUse it whether or not we ever work together.\n\n{me}'}],
+  up:'They watch it or reply with thanks / a question',stuck:'A'},
+ {t:'Nurture the relationship',time:'Every 3–7 days',ch:['SMS','Email','DM'],
+  do:'Keep showing up with something useful. Check in like a person, share a relevant tip, react to their posts. No pitch yet.',
+  msgs:[{k:'SMS / DM',x:'Hi {first}, hope the week\'s been good. Did you get a chance to look at that video? Happy to answer anything.'},
+   {k:'Email',x:'Subject: Thought of you\n\nHi {first},\n\nSaw this and thought of {biz}: {useful tip or link}.\n\nHow\'s the busy season treating you?\n\n{me}'}],
+  up:'They ask a question about how it works, or say they need help',stuck:'B'},
+ {t:'Offer the free audit',time:'When they show interest',ch:['SMS','Email'],
+  do:'Offer a free 15-minute look at how enquiries come into their business. Make it easy to say yes and clear there is no hard sell.',
+  msgs:[{k:'SMS / DM',x:'{first}, if it\'s useful I can do a free 15-minute look at how enquiries come into {biz} (calls, messages, website) and show you where work might be slipping through. No pitch unless you ask. Want me to send a couple of times?'},
+   {k:'Email',x:'Subject: Free 15-minute look at {biz}?\n\nHi {first},\n\nWould it help if I took 15 minutes to look at how enquiries come into {biz} and showed you where work might be slipping through?\n\nYou\'d come away with the top three fixes, whether we work together or not.\n\nWant me to send a couple of times?\n\n{me}'}],
+  up:'They say yes',stuck:'B'},
+ {t:'Book the call',time:'Same day',ch:['SMS','Email'],
+  do:'Send the booking link straight away. The system sends the confirmation, a reminder the day before and one 2 hours before.',
+  msgs:[{k:'SMS',x:'Brilliant. Here\'s my diary, grab whatever suits: {booking link}. I\'ll send a reminder the day before.'}],
+  up:'The call is in the diary and they confirm',stuck:'A'},
+ {t:'Audit call',time:'15–20 minutes',ch:['Call'],
+  do:'Run the audit in the agency control centre while you talk. Let them tell you what it costs them.',
+  list:['How do enquiries come in, and who answers them?','What happens after hours and mid-job?','What is one lost job or client worth to them?','Show the top three fixes from the audit','Ask: "Would you like help putting this in place?"'],
+  msgs:[{k:'SMS after the call',x:'Thanks for your time today, {first}. As promised, I\'ll send the plan for {biz} over by the end of the day.'}],
+  up:'They want the fixes put in place',stuck:'B'},
+ {t:'Send the proposal',time:'Same day as the call',ch:['Email','SMS'],
+  do:'Turn the audit into a proposal from the agency control centre. Keep it to their three problems, what you will set up and the price.',
+  msgs:[{k:'Email',x:'Subject: Your plan for {biz}\n\nHi {first},\n\nGreat speaking today. Here\'s the plan we talked about: {proposal link}\n\nIn short, we\'d sort out:\n1. {fix 1}\n2. {fix 2}\n3. {fix 3}\n\nAny questions, just reply or text me.\n\n{me}'},
+   {k:'SMS',x:'Just sent the plan over by email, {first}. Have a look when you\'ve got 5 minutes and text me with any questions.'}],
+  up:'They open it',stuck:'A'},
+ {t:'Follow up and answer questions',time:'Day 1, 3, 7',ch:['SMS','Email','Call'],
+  do:'Stay helpful, not pushy. Answer what is holding them back.',
+  list:['"Too expensive": compare it to what one lost job or client a month costs them','"Need to think": ask what they want to think through, and answer it now','"Not the right time": ask when would be, and book that check-in','"Already have something": ask what it does not do for them'],
+  msgs:[{k:'Day 1 SMS',x:'Hi {first}, did the plan make sense? Anything you\'d change?'},
+   {k:'Day 3 SMS',x:'Hi {first}, any questions about the plan I can answer? Happy to jump on a quick call.'},
+   {k:'Day 7 email',x:'Subject: Closing the loop\n\nHi {first},\n\nI don\'t want to keep chasing, so I\'ll leave it here. If sorting out {pain} is still on your list, just reply "yes" and I\'ll get you started this week.\n\nEither way, it was great getting to know {biz}.\n\n{me}'}],
+  up:'They say yes',stuck:'B'},
+ {t:'Client signed',time:'Welcome',ch:['SMS','Email'],cls:'goal',
+  do:'Mark the deal as won. The system creates their business account and you start onboarding.',
+  msgs:[{k:'SMS',x:'Welcome aboard, {first}! Really looking forward to this. I\'ll send your first steps by email now.'},
+   {k:'Email',x:'Subject: Welcome to CM Automations, {first}\n\nHi {first},\n\nThrilled to be working with {biz}.\n\nHere\'s what happens next:\n1. Your login is on its way\n2. We book a 30-minute setup call\n3. The first fix is live within the week\n\n{me}'}]}
+];
+
+const BR={
+ A:[{k:'Day 2',x:'Hi {first}, just floating this back up in case it got buried. No rush.'},
+    {k:'Day 5',x:'Hi {first}, I know you\'re busy, so a yes or no is fine: is {pain} something you deal with at {biz}?'},
+    {k:'Day 10',x:'Last one from me, {first}. If now\'s not the time, no worries at all. I\'ll leave you to it.'}],
+ B:[{k:'Monthly',x:'Hi {first}, one quick thing I\'ve seen work for {niche} businesses this month: {useful tip}. Hope things are going well at {biz}.'}],
+ C:[{k:'Close',x:'Thanks for being straight with me, {first}. Sounds like this isn\'t a fit for {biz} right now, and that\'s fine. If you know another business owner who\'s struggling with {pain}, I\'d be grateful for an intro.'}]
+};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={niche:'general',first:'',biz:'',me:'',view:'v'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('wcf')||'{}'))}catch(e){}
+if(!NICHES[st.niche])st.niche='general';
+const save=()=>{try{localStorage.setItem('wcf',JSON.stringify(st))}catch(e){}};
+
+function vals(){const n=NICHES[st.niche];return{first:st.first||'',biz:st.biz||'',me:st.me||'',niche:n.l.toLowerCase(),pain:n.pain,fix:n.fix,hook:n.hook}}
+const fill=x=>{const v=vals();return x.replace(/\{([^}]+)\}/g,(m,k)=>v[k]||m)};
+function showMsg(x){const v=vals();let out='',last=0;const re=/\{([^}]+)\}/g;let m;while(m=re.exec(x)){out+=esc(x.slice(last,m.index));out+=v[m[1]]?esc(v[m[1]]):'<mark>{'+esc(m[1])+'}</mark>';last=re.lastIndex}return out+esc(x.slice(last))}
+
+const msgHtml=(ms,id)=>ms.map((m,i)=>`<div class="msg"><div class="mh"><span>${esc(m.k)}</span><button data-c="${id}-${i}">Copy</button></div><div class="mb">${showMsg(m.x)}</div></div>`).join('');
+const nicheHtml=()=>{const n=NICHES[st.niche];return`<div class="niches">${Object.entries(NICHES).map(([k,o])=>`<button data-n="${k}" aria-pressed="${k===st.niche}">${esc(o.l)}</button>`).join('')}</div>
+ <div class="nd"><div><b>Look for:</b> ${esc(n.notice)}</div><div><b>Their likely pain:</b> ${esc(n.pain)}</div><div><b>Quick win to offer:</b> ${esc(n.fix)}</div><div><b>Compliment:</b> ${esc(n.hook)}</div></div>`};
+const arrow=`<svg viewBox="0 0 22 34" aria-hidden="true"><path d="M11 33V5M3 12l8-9 8 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const stuckTxt={A:'No reply → branch A',B:'Not now → branch B',C:'Not a fit → branch C'};
+
+function render(){
+ $('lad').innerHTML=S.map((s,i)=>`<section class="card ${s.cls||''}" id="s${i+1}">
+  <div class="hd"><div class="num">${i+1}</div><div><h2>${esc(s.t)}</h2>
+  <div class="meta"><span class="chip t">${esc(s.time)}</span>${s.ch.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div></div></div>
+  <p>${esc(s.do)}</p>
+  ${s.list?`<ul>${s.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}
+  ${s.niche?nicheHtml():''}
+  ${s.stuck?`<div class="stuck"><b>If it stalls:</b> ${stuckTxt[s.stuck]}</div>`:''}
+  ${s.msgs?`<details${i===3?' open':''}><summary>Messages (${s.msgs.length})</summary>${msgHtml(s.msgs,'s'+i)}</details>`:''}
+ </section>${i<S.length-1?`<div class="arr">${arrow}<span>Move up when: ${esc(s.up)}</span></div>`:''}`).join('');
+ for(const k of['A','B','C'])$('br'+k).innerHTML=msgHtml(BR[k],'b'+k);
+}
+function findMsg(key){const[a,i]=key.split('-');if(a[0]==='s')return S[+a.slice(1)].msgs[+i].x;return BR[a[1]][+i].x}
+
+$('niche').innerHTML=Object.entries(NICHES).map(([k,o])=>`<option value="${k}">${esc(o.l)}</option>`).join('');
+for(const k of['niche','first','biz','me'])$(k).value=st[k];
+for(const k of['first','biz','me'])$(k).addEventListener('input',e=>{st[k]=e.target.value.trim();save();render()});
+$('niche').addEventListener('change',e=>{st.niche=e.target.value;save();render()});
+document.addEventListener('click',e=>{
+ const n=e.target.closest('[data-n]');if(n){st.niche=n.dataset.n;$('niche').value=st.niche;save();render();return}
+ const c=e.target.closest('[data-c]');if(c){const t=fill(findMsg(c.dataset.c));
+  const done=()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy',1500)};
+  try{navigator.clipboard.writeText(t).then(done,()=>{c.textContent='Select & copy';sel(c)})}catch(err){sel(c)}}
+});
+function sel(c){const b=c.closest('.msg').querySelector('.mb');const r=document.createRange();r.selectNodeContents(b);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+function setView(v){st.view=v;save();document.body.classList.toggle('h',v==='h');$('vV').setAttribute('aria-pressed',v==='v');$('vH').setAttribute('aria-pressed',v==='h')}
+$('vV').addEventListener('click',()=>setView('v'));$('vH').addEventListener('click',()=>setView('h'));
+const step=d=>{const l=$('lad');l.scrollBy({left:d*(l.querySelector('.card').offsetWidth+110),behavior:'smooth'})};
+$('pv').addEventListener('click',()=>step(-1));$('nx').addEventListener('click',()=>step(1));
+document.addEventListener('keydown',e=>{if(st.view!=='h'||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+render();setView(st.view);
+}
+</script>
+</body>
+</html>
