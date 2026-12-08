@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warm Conversation Flow</title>
-<meta name="claude:search" content="A bottom-to-top flowchart of a warm SMS and email conversation process, from finding a lead to signing a client. Each stage is a box with what to do, when to move up, and ready-to-copy text and email messages that adapt to the lead's niche. Side branches cover no reply, not now and not a fit. Can also be viewed left to right like a pipeline.">
+<meta name="claude:search" content="A bottom-to-top flowchart of a warm SMS and email conversation process, from finding a lead to signing a client. Each stage is a box with what to do, when to move up, and ready-to-copy text and email messages that adapt to the lead's niche. Side panels show where different warm leads enter, how to answer common replies, and the rules for every message. Side branches cover no reply, not now and not a fit. Can also be viewed left to right like a pipeline.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -73,12 +73,16 @@ mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px}
 .h .arr{flex:none;width:110px;justify-content:flex-start;padding-top:70px}
 .h .arr svg{transform:rotate(90deg)}
 .h .wrap{grid-template-columns:minmax(0,1fr)}
-.h aside{position:static}
 .nav{display:none;gap:8px;margin-bottom:10px}
 .h .nav{display:flex}
 .nav button{min-height:44px;min-width:44px;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;font-weight:800;cursor:pointer;padding:0 14px}
 /* branches */
-aside{position:sticky;top:16px;align-self:start;display:grid;gap:14px}
+aside{align-self:start;display:grid;gap:14px}
+aside h3+p{margin:-6px 0 0;font-size:14px;color:var(--soft)}
+.info{display:grid;gap:4px;margin-top:10px;font-size:14px;color:var(--soft)}.info b{color:var(--ink)}
+.cnt{font-weight:600;font-size:12px;color:var(--soft);margin-left:6px}
+.ent{border:2px solid var(--line);border-radius:16px;padding:12px 14px}.ent h4{margin:0;font-size:16px}.ent .go{font-size:14px;font-weight:700;color:var(--blue);margin-top:2px}.ent p{margin:6px 0 0;font-size:14px}.ent details{margin-top:8px}
+.rules{border:2px solid var(--blue);border-radius:16px;padding:14px}.rules ul{margin:6px 0 0;padding-left:18px;font-size:15px}.rules li{margin:5px 0}
 aside h3{font-size:19px;font-weight:800}
 .br{border:2px dashed var(--line);border-radius:16px;padding:14px}
 .br .tag{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:800;margin-right:8px}
@@ -86,7 +90,7 @@ aside h3{font-size:19px;font-weight:800}
 .br p{margin:8px 0 0;font-size:15px}
 .br .back{font-size:14px;color:var(--blue);font-weight:700;margin-top:8px}
 .foot{font-size:13px;color:var(--soft);max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px}
-@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.card{transition:border-color .2s}.lad .card:target{animation:glow 1.2s ease}@keyframes glow{from{box-shadow:0 0 0 6px var(--blue2)}}}
 </style>
 </head>
@@ -113,6 +117,9 @@ aside h3{font-size:19px;font-weight:800}
     <div class="lad" id="lad"></div>
   </main>
   <aside>
+    <h3>Where they come in</h3>
+    <p>Not every warm lead starts at box 1. Find how they reached you and jump in at the right box.</p>
+    <div id="entry" style="display:grid;gap:10px"></div>
     <h3>Side branches</h3>
     <div class="br"><h4><span class="tag">A</span>No reply</h4>
       <p>Send up to three nudges: day 2, day 5, day 10. Each one is short and gives them an easy way to answer. Still nothing after day 10? Move them to branch B.</p>
@@ -126,9 +133,20 @@ aside h3{font-size:19px;font-weight:800}
       <p>Close it kindly and leave the door open. Ask who they know. A warm intro from them puts the next lead straight in at box 4.</p>
       <details><summary>Closing message</summary><div id="brC"></div></details>
       <div class="back">Referral → new lead starts at box 4</div></div>
+    <h3>When they reply with…</h3>
+    <p>The replies that come up most, and how to answer each one.</p>
+    <div id="reply" style="display:grid;gap:10px"></div>
+    <div class="rules"><h3>Rules for every message</h3><ul>
+      <li>Say who you are and why you are messaging, in the first line.</li>
+      <li>One question per message. Keep texts short: two lines beats a paragraph.</li>
+      <li>Send one at a time, by hand, in the first boxes. Never a bulk blast.</li>
+      <li>Message in working hours: weekdays 9am to 7pm, Saturday mornings at most.</li>
+      <li>Someone says stop? Stop straight away and mark them do-not-contact.</li>
+      <li>Consent (UK): marketing texts and emails to sole traders and partnerships usually need their consent first. Limited companies can be emailed if you say who you are and give an easy way to opt out. If you found someone by research, open with a DM on their business page, an email to the company or a call. Check the ICO's guidance for your own case.</li>
+    </ul></div>
   </aside>
 </div>
-<p class="foot">Version 1. Messages are starting drafts to sharpen as real replies come in. Timings are suggestions: go at the lead's pace.</p>
+<div class="foot"><p>Messages are starting drafts to sharpen as real replies come in. Timings, channels and times of day are starting points: test them and adjust.</p><p><b>Version 2, 8 Dec 2026:</b> added where-they-come-in entry points, a reply playbook, rules for every message, the CRM stage and what to automate on every box, best channel and time per niche, a voice note option and text length counts.<br><b>Version 1, 7 Dec 2026:</b> first build: 13 boxes, 9 niches, branches A to C.</p></div>
 
 <script>
 {
@@ -159,9 +177,10 @@ const S=[
   msgs:[{k:'Comment',x:'Love {hook}, {first}. You can tell the work is done properly.'}],
   up:'They have seen your name at least twice',stuck:'A'},
  {t:'First touch: open the conversation',time:'Day 3–4',ch:['SMS','Email','DM'],
-  do:'No pitch. Say something true and specific about them, then ask one easy question about how they work.',
+  do:'No pitch. Say something true and specific about them, then ask one easy question about how they work. Use the channel they are most active on, and check the consent rule at the bottom of the side panel.',
   msgs:[{k:'SMS / DM',x:'Hi {first}, it\'s {me}. I\'ve been following {biz} for a bit and really like {hook}. Quick question: are you the one who looks after new enquiries, or is that someone else?'},
-   {k:'Email',x:'Subject: Quick one about {biz}\n\nHi {first},\n\nI\'ve been following {biz} for a little while and {hook} stood out.\n\nI help {niche} businesses with the bit behind the scenes: how enquiries get answered and followed up. Not here to sell you anything today. I\'m just curious: how do most new enquiries come in for you at the moment?\n\nCheers,\n{me}'}],
+   {k:'Email',x:'Subject: Quick one about {biz}\n\nHi {first},\n\nI\'ve been following {biz} for a little while and {hook} stood out.\n\nI help {niche} businesses with the bit behind the scenes: how enquiries get answered and followed up. Not here to sell you anything today. I\'m just curious: how do most new enquiries come in for you at the moment?\n\nCheers,\n{me}'},
+   {k:'Voice note (WhatsApp or DM)',x:'Talking points, under 30 seconds:\n1. Hi {first}, it\'s {me}.\n2. The thing you liked: {hook}.\n3. One question: how do most new enquiries come in for you?\nSay their name, smile, and do not pitch.'}],
   up:'They reply',stuck:'A'},
  {t:'Get them talking',time:'Same day as reply',ch:['SMS','Email','DM'],
   do:'Listen more than you talk. Ask about their week, their busy times and what happens to enquiries when they are flat out. You are looking for one real problem in their words.',
@@ -211,6 +230,27 @@ const S=[
    {k:'Email',x:'Subject: Welcome to CM Automations, {first}\n\nHi {first},\n\nThrilled to be working with {biz}.\n\nHere\'s what happens next:\n1. Your login is on its way\n2. We book a 30-minute setup call\n3. The first fix is live within the week\n\n{me}'}]}
 ];
 
+const CRM=['Deal: New · tag found','Deal: New · tag with their niche','Deal: New · tag warming','Deal: New · tag opened','Deal: New · tag talking','Deal: New · tag value-sent','Deal: New · tag nurture','Deal: Qualified · tag audit-offered','Deal: Qualified · tag audit-booked','Deal: Qualified · tag audit-done','Deal: Proposal','Deal: Negotiation','Deal: Won'];
+const AUTO=['A form or import adds the contact and creates a task to research them','The niche tag fills the message templates','A daily task lists everyone tagged warming to engage with','Keep the send personal. Auto-create a task if there is no reply in 2 days (branch A)','Every reply is logged on the contact timeline','A check-in task 2 days after the video is sent','A recurring check-in task every 5 days while tagged nurture','A follow-up task the next day if they have not answered','The booking page sends the confirmation and reminders the day before and 2 hours before','The audit tool scores it and builds the proposal','Proposal accepted online moves the deal on; follow-up tasks for day 1, 3 and 7','Day 1, 3 and 7 follow-ups as tasks or scheduled messages','Deal won sends the welcome and sets up their business account'];
+const BEST={general:['Wherever they post most','Weekday mornings or early evening'],trades:['Text or WhatsApp','Early evening, 6 to 8pm, after jobs'],coaching:['Instagram or LinkedIn DM, then email','Weekday mid-mornings'],fitness:['Instagram DM, then WhatsApp','Mid-morning or early afternoon, between sessions'],beauty:['Instagram DM, then WhatsApp','Their quiet or closed day'],hospitality:['Instagram DM or email','2 to 4pm, between lunch and dinner service'],ecommerce:['Email or Instagram DM','Weekday mornings'],property:['Email or LinkedIn, then a call','Weekday mornings before viewings'],agency:['LinkedIn DM or email','Tuesday to Thursday mornings'],software:['LinkedIn DM or email','Tuesday to Thursday mornings']};
+
+const ENTRY=[
+ {t:'Found them by research',go:'Start at box 1',n:'Cold until they have seen you. Do the warm-up in box 3 before any message.'},
+ {t:'They liked, commented on or followed our content',go:'Start at box 4',n:'They already know you. Open with what they engaged with.',msgs:[{k:'DM',x:'Hi {first}, thanks for the comment on my post about {topic}. Is that something you deal with at {biz} too?'}]},
+ {t:'Referral from someone they know',go:'Start at box 4',n:'The warmest lead there is. Name who sent you in the first line.',msgs:[{k:'SMS / email',x:'Hi {first}, it\'s {me}. {referrer} suggested I get in touch, as I\'ve been helping them with how enquiries come in. Would you be up for a quick chat sometime?'}]},
+ {t:'Met in person or at an event',go:'Start at box 4',n:'Message within 24 hours while they remember you.',msgs:[{k:'SMS / DM',x:'Hi {first}, it\'s {me}. Great to meet you at {event}. You mentioned {something they said}, so I had a thought about it. Fancy a quick chat this week?'}]},
+ {t:'They messaged us or filled in a form',go:'Start at box 5',n:'Reply within 5 minutes if you can. Speed wins these.',msgs:[{k:'SMS',x:'Hi {first}, it\'s {me}, thanks for getting in touch. So I can help properly, what\'s the main thing you want sorted at {biz}?'}]},
+ {t:'Old lead or past contact gone quiet',go:'Start at box 7',n:'Reopen the conversation with something new, not "just checking in".',msgs:[{k:'SMS / email',x:'Hi {first}, it\'s {me}. It\'s been a while! I\'ve been helping a few {niche} businesses with {pain} lately and thought of {biz}. How are things going?'}]}
+];
+const REPLY=[
+ {t:'"Who is this?" or "How did you get my number?"',n:'Be honest straight away and offer to stop.',msgs:[{k:'Reply',x:'Sorry {first}, I should have been clearer! I\'m {me}. I found {biz} on {where} and liked what I saw. Happy to leave it there if you\'d rather I didn\'t message.'}]},
+ {t:'"How much is it?" (before the audit)',n:'Do not give a price before you know what they need. Turn it into the audit.',msgs:[{k:'Reply',x:'Fair question! It depends what {biz} actually needs, so I don\'t want to guess. The free 15-minute audit tells us exactly, and I\'ll give you a proper price at the end. Want me to send a couple of times?'}]},
+ {t:'"Send me some info"',n:'Ask one question first so what you send is about them.',msgs:[{k:'Reply',x:'Will do. So I send the right thing: is it {pain} you want sorted, or something else?'}]},
+ {t:'"I\'m busy right now"',n:'Respect it, agree a time, and set a task for that day.',msgs:[{k:'Reply',x:'No problem at all, {first}. When\'s a better week for a quick chat? I\'ll drop you a line then.'}]},
+ {t:'"Not interested"',n:'Thank them and go to branch C.',msgs:[{k:'Reply',x:'No worries, {first}, thanks for letting me know. If anything changes, you know where I am.'}]},
+ {t:'"Stop" or "Unsubscribe"',n:'Stop at once. Mark them do-not-contact in the CRM. Never message them again.',msgs:[{k:'Reply',x:'Done, {first}. You won\'t hear from me again. All the best with {biz}.'}]}
+];
+
 const BR={
  A:[{k:'Day 2',x:'Hi {first}, just floating this back up in case it got buried. No rush.'},
     {k:'Day 5',x:'Hi {first}, I know you\'re busy, so a yes or no is fine: is {pain} something you deal with at {biz}?'},
@@ -230,9 +270,9 @@ function vals(){const n=NICHES[st.niche];return{first:st.first||'',biz:st.biz||'
 const fill=x=>{const v=vals();return x.replace(/\{([^}]+)\}/g,(m,k)=>v[k]||m)};
 function showMsg(x){const v=vals();let out='',last=0;const re=/\{([^}]+)\}/g;let m;while(m=re.exec(x)){out+=esc(x.slice(last,m.index));out+=v[m[1]]?esc(v[m[1]]):'<mark>{'+esc(m[1])+'}</mark>';last=re.lastIndex}return out+esc(x.slice(last))}
 
-const msgHtml=(ms,id)=>ms.map((m,i)=>`<div class="msg"><div class="mh"><span>${esc(m.k)}</span><button data-c="${id}-${i}">Copy</button></div><div class="mb">${showMsg(m.x)}</div></div>`).join('');
+const msgHtml=(ms,id)=>ms.map((m,i)=>`<div class="msg"><div class="mh"><span>${esc(m.k)}${/SMS|Day \d (SMS)|Reply|DM|Comment/.test(m.k)&&!/Email|email|Voice/.test(m.k)?`<span class="cnt">${fill(m.x).length} characters</span>`:''}</span><button data-c="${id}-${i}">Copy</button></div><div class="mb">${showMsg(m.x)}</div></div>`).join('');
 const nicheHtml=()=>{const n=NICHES[st.niche];return`<div class="niches">${Object.entries(NICHES).map(([k,o])=>`<button data-n="${k}" aria-pressed="${k===st.niche}">${esc(o.l)}</button>`).join('')}</div>
- <div class="nd"><div><b>Look for:</b> ${esc(n.notice)}</div><div><b>Their likely pain:</b> ${esc(n.pain)}</div><div><b>Quick win to offer:</b> ${esc(n.fix)}</div><div><b>Compliment:</b> ${esc(n.hook)}</div></div>`};
+ <div class="nd"><div><b>Look for:</b> ${esc(n.notice)}</div><div><b>Their likely pain:</b> ${esc(n.pain)}</div><div><b>Quick win to offer:</b> ${esc(n.fix)}</div><div><b>Compliment:</b> ${esc(n.hook)}</div><div><b>Best channel:</b> ${esc(BEST[st.niche][0])}</div><div><b>Best time to message:</b> ${esc(BEST[st.niche][1])}</div></div>`};
 const arrow=`<svg viewBox="0 0 22 34" aria-hidden="true"><path d="M11 33V5M3 12l8-9 8 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const stuckTxt={A:'No reply → branch A',B:'Not now → branch B',C:'Not a fit → branch C'};
 
@@ -244,11 +284,14 @@ function render(){
   ${s.list?`<ul>${s.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}
   ${s.niche?nicheHtml():''}
   ${s.stuck?`<div class="stuck"><b>If it stalls:</b> ${stuckTxt[s.stuck]}</div>`:''}
+  <div class="info"><span><b>CRM:</b> ${esc(CRM[i])}</span><span><b>Automate:</b> ${esc(AUTO[i])}</span></div>
   ${s.msgs?`<details${i===3?' open':''}><summary>Messages (${s.msgs.length})</summary>${msgHtml(s.msgs,'s'+i)}</details>`:''}
  </section>${i<S.length-1?`<div class="arr">${arrow}<span>Move up when: ${esc(s.up)}</span></div>`:''}`).join('');
  for(const k of['A','B','C'])$('br'+k).innerHTML=msgHtml(BR[k],'b'+k);
+ $('entry').innerHTML=ENTRY.map((e,i)=>`<div class="ent"><h4>${esc(e.t)}</h4><div class="go">${esc(e.go)}</div><p>${esc(e.n)}</p>${e.msgs?`<details><summary>Opening message</summary>${msgHtml(e.msgs,'e'+i)}</details>`:''}</div>`).join('');
+ $('reply').innerHTML=REPLY.map((r,i)=>`<div class="ent"><h4>${esc(r.t)}</h4><p>${esc(r.n)}</p><details><summary>What to say</summary>${msgHtml(r.msgs,'r'+i)}</details></div>`).join('');
 }
-function findMsg(key){const[a,i]=key.split('-');if(a[0]==='s')return S[+a.slice(1)].msgs[+i].x;return BR[a[1]][+i].x}
+function findMsg(key){const[a,i]=key.split('-');if(a[0]==='b')return BR[a[1]][+i].x;return({s:S,e:ENTRY,r:REPLY})[a[0]][+a.slice(1)].msgs[+i].x}
 
 $('niche').innerHTML=Object.entries(NICHES).map(([k,o])=>`<option value="${k}">${esc(o.l)}</option>`).join('');
 for(const k of['niche','first','biz','me'])$(k).value=st[k];
