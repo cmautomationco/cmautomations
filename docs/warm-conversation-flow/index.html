@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warm Conversation Flow</title>
-<meta name="claude:search" content="A bottom-to-top flowchart of a warm SMS and email conversation process, from finding a lead to signing a client. Each stage is a box with what to do, when to move up, and ready-to-copy text and email messages that adapt to the lead's niche. Side panels show where different warm leads enter, how to answer common replies, and the rules for every message. Side branches cover no reply, not now and not a fit. Can also be viewed left to right like a pipeline.">
+<meta name="claude:search" content="A bottom-to-top flowchart of a warm SMS and email conversation process, from finding a lead to signing a client. Twelve stages, each a box with what to do, when to move up, and ready-to-copy text and email messages that adapt to the lead's niche. Side panels show where different warm leads enter, how to answer common replies, and the rules for every message. Side branches cover no reply, not now and not a fit. Can also be viewed left to right like a pipeline.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -89,6 +89,13 @@ aside h3{font-size:19px;font-weight:800}
 .br h4{margin:0;font-size:17px;display:flex;align-items:center}
 .br p{margin:8px 0 0;font-size:15px}
 .br .back{font-size:14px;color:var(--blue);font-weight:700;margin-top:8px}
+.mine{margin-top:16px;background:rgba(255,255,255,.1);border-radius:14px;padding:4px 14px 14px;border:0}
+.mine summary{color:#fff;font-size:17px}
+.mine p{margin:2px 0 12px;font-size:14px}
+.mine .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px 14px}
+.mine label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.mine input{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:0;background:#fff;color:#0b0f14;width:100%}
+.mine button{margin-top:12px;min-height:44px;border:1.5px solid #fff;background:none;color:#fff;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer}
 .foot{font-size:13px;color:var(--soft);max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.card{transition:border-color .2s}.lad .card:target{animation:glow 1.2s ease}@keyframes glow{from{box-shadow:0 0 0 6px var(--blue2)}}}
@@ -108,6 +115,19 @@ aside h3{font-size:19px;font-weight:800}
       <button id="vH" aria-pressed="false">Left to right</button>
     </div>
   </div>
+  <details class="mine"><summary>Make it yours: tailor the flow for you or a client</summary>
+    <p>Every message uses these. Set them for CM Automations, or change them to a client's business when you hand the flow over.</p>
+    <div class="grid">
+      <label>Business sending the messages<input id="yourbiz"></label>
+      <label>What you help with<input id="offer"></label>
+      <label>Your free first step<input id="free"></label>
+      <label>Your opening question<input id="question"></label>
+      <label>A real result you can share<input id="proof" placeholder="e.g. a client who won back 6 jobs a month"></label>
+      <label>Their main problem (optional)<input id="pain"></label>
+      <label>Your quick win (optional)<input id="fix"></label>
+    </div>
+    <button id="reset" type="button">Reset to CM Automations</button>
+  </details>
 </header>
 
 <div class="wrap">
@@ -146,7 +166,7 @@ aside h3{font-size:19px;font-weight:800}
     </ul></div>
   </aside>
 </div>
-<div class="foot"><p>Messages are starting drafts to sharpen as real replies come in. Timings, channels and times of day are starting points: test them and adjust.</p><p><b>Version 2, 8 Dec 2026:</b> added where-they-come-in entry points, a reply playbook, rules for every message, the CRM stage and what to automate on every box, best channel and time per niche, a voice note option and text length counts.<br><b>Version 1, 7 Dec 2026:</b> first build: 13 boxes, 9 niches, branches A to C.</p></div>
+<div class="foot"><p>Messages are starting drafts to sharpen as real replies come in. Timings, channels and times of day are starting points: test them and adjust.</p><p><b>Version 3, 9 Dec 2026:</b> down to 12 boxes (offering the free first step and booking it are now one step), added "Make it yours" so the flow can be tailored to any client's business, a real-result line in the nurture, proposal and objection messages, and a referral and review loop at the top that feeds new leads back in at box 4.<br><b>Version 2, 8 Dec 2026:</b> added where-they-come-in entry points, a reply playbook, rules for every message, the CRM stage and what to automate on every box, best channel and time per niche, a voice note option and text length counts.<br><b>Version 1, 7 Dec 2026:</b> first build: 13 boxes, 9 niches, branches A to C.</p></div>
 
 <script>
 {
@@ -178,15 +198,15 @@ const S=[
   up:'They have seen your name at least twice',stuck:'A'},
  {t:'First touch: open the conversation',time:'Day 3–4',ch:['SMS','Email','DM'],
   do:'No pitch. Say something true and specific about them, then ask one easy question about how they work. Use the channel they are most active on, and check the consent rule at the bottom of the side panel.',
-  msgs:[{k:'SMS / DM',x:'Hi {first}, it\'s {me}. I\'ve been following {biz} for a bit and really like {hook}. Quick question: are you the one who looks after new enquiries, or is that someone else?'},
-   {k:'Email',x:'Subject: Quick one about {biz}\n\nHi {first},\n\nI\'ve been following {biz} for a little while and {hook} stood out.\n\nI help {niche} businesses with the bit behind the scenes: how enquiries get answered and followed up. Not here to sell you anything today. I\'m just curious: how do most new enquiries come in for you at the moment?\n\nCheers,\n{me}'},
-   {k:'Voice note (WhatsApp or DM)',x:'Talking points, under 30 seconds:\n1. Hi {first}, it\'s {me}.\n2. The thing you liked: {hook}.\n3. One question: how do most new enquiries come in for you?\nSay their name, smile, and do not pitch.'}],
+  msgs:[{k:'SMS / DM',x:'Hi {first}, it\'s {me}. I\'ve been following {biz} for a bit and really like {hook}. Quick question: {question}'},
+   {k:'Email',x:'Subject: Quick one about {biz}\n\nHi {first},\n\nI\'ve been following {biz} for a little while and {hook} stood out.\n\nI\'m with {yourbiz}. We help {niche} businesses with {offer}. Not here to sell you anything today. I\'m just curious: {question}\n\nCheers,\n{me}'},
+   {k:'Voice note (WhatsApp or DM)',x:'Talking points, under 30 seconds:\n1. Hi {first}, it\'s {me}.\n2. The thing you liked: {hook}.\n3. One question: {question}\nSay their name, smile, and do not pitch.'}],
   up:'They reply',stuck:'A'},
  {t:'Get them talking',time:'Same day as reply',ch:['SMS','Email','DM'],
-  do:'Listen more than you talk. Ask about their week, their busy times and what happens to enquiries when they are flat out. You are looking for one real problem in their words.',
-  list:['How do enquiries come in: calls, DMs, website, email?','What happens to ones that come in after hours or mid-job?','Roughly how many a week do they think slip through?'],
-  msgs:[{k:'SMS / DM',x:'That makes sense. When you\'re busy, what happens to the enquiries that come in? Do you get back to them the same day or does it depend?'},
-   {k:'Email',x:'Subject: Re: Quick one about {biz}\n\nThanks {first}, really helpful.\n\nOut of interest, when things get busy, what happens to the enquiries that come in? A lot of {niche} owners tell me {pain} is the thing that quietly costs them the most.\n\n{me}'}],
+  do:'Listen more than you talk. Ask about their week, their busy times and where things get stuck. You are looking for one real problem, in their words.',
+  list:['What is working well for them right now?','Where does it get stuck or take too long when they are busy?','If they could fix one thing this month, what would it be?'],
+  msgs:[{k:'SMS / DM',x:'That makes sense. When you\'re flat out, what\'s the bit that gets stuck or takes up the most time?'},
+   {k:'Email',x:'Subject: Re: Quick one about {biz}\n\nThanks {first}, really helpful.\n\nOut of interest, when things get busy, what\'s the bit that slips? A lot of {niche} businesses tell me {pain} is the thing that quietly costs them the most.\n\n{me}'}],
   up:'They have named a problem',stuck:'A'},
  {t:'Give value first',time:'1–2 days later',ch:['SMS','Email','Video'],
   do:'Send one free, specific fix for the problem they named. A 2-minute screen recording made for them works best.',
@@ -196,55 +216,55 @@ const S=[
  {t:'Nurture the relationship',time:'Every 3–7 days',ch:['SMS','Email','DM'],
   do:'Keep showing up with something useful. Check in like a person, share a relevant tip, react to their posts. No pitch yet.',
   msgs:[{k:'SMS / DM',x:'Hi {first}, hope the week\'s been good. Did you get a chance to look at that video? Happy to answer anything.'},
-   {k:'Email',x:'Subject: Thought of you\n\nHi {first},\n\nSaw this and thought of {biz}: {useful tip or link}.\n\nHow\'s the busy season treating you?\n\n{me}'}],
+   {k:'Email',x:'Subject: Thought of you\n\nHi {first},\n\nSaw this and thought of {biz}: {useful tip or link}.\n\nOn our side this month: {proof}.\n\nHow\'s the busy season treating you?\n\n{me}'}],
   up:'They ask a question about how it works, or say they need help',stuck:'B'},
- {t:'Offer the free audit',time:'When they show interest',ch:['SMS','Email'],
-  do:'Offer a free 15-minute look at how enquiries come into their business. Make it easy to say yes and clear there is no hard sell.',
-  msgs:[{k:'SMS / DM',x:'{first}, if it\'s useful I can do a free 15-minute look at how enquiries come into {biz} (calls, messages, website) and show you where work might be slipping through. No pitch unless you ask. Want me to send a couple of times?'},
-   {k:'Email',x:'Subject: Free 15-minute look at {biz}?\n\nHi {first},\n\nWould it help if I took 15 minutes to look at how enquiries come into {biz} and showed you where work might be slipping through?\n\nYou\'d come away with the top three fixes, whether we work together or not.\n\nWant me to send a couple of times?\n\n{me}'}],
-  up:'They say yes',stuck:'B'},
- {t:'Book the call',time:'Same day',ch:['SMS','Email'],
-  do:'Send the booking link straight away. The system sends the confirmation, a reminder the day before and one 2 hours before.',
-  msgs:[{k:'SMS',x:'Brilliant. Here\'s my diary, grab whatever suits: {booking link}. I\'ll send a reminder the day before.'}],
-  up:'The call is in the diary and they confirm',stuck:'A'},
- {t:'Audit call',time:'15–20 minutes',ch:['Call'],
-  do:'Run the audit in the agency control centre while you talk. Let them tell you what it costs them.',
-  list:['How do enquiries come in, and who answers them?','What happens after hours and mid-job?','What is one lost job or client worth to them?','Show the top three fixes from the audit','Ask: "Would you like help putting this in place?"'],
+ {t:'Offer the free first step and book it',time:'When they show interest',ch:['SMS','Email'],
+  do:'Offer your {free}. Make it easy to say yes, make clear there is no hard sell, and send the booking link in the same message so there is no back and forth. The booking page sends the confirmation and the reminders.',
+  msgs:[{k:'SMS / DM',x:'{first}, if it\'s useful I can do a {free} for {biz}, so you can see exactly where {pain} is costing you. No pitch unless you ask. Grab any slot that suits: {booking link}'},
+   {k:'Email',x:'Subject: A {free} for {biz}?\n\nHi {first},\n\nWould it help if I did a {free} for {biz}? You\'d come away with the top three fixes for {pain}, whether we work together or not.\n\nIf so, pick any time that suits here: {booking link}\n\n{me}'},
+   {k:'SMS once booked',x:'Brilliant, you\'re booked in, {first}. You\'ll get a reminder the day before. Looking forward to it.'}],
+  up:'The call is booked and confirmed',stuck:'B'},
+ {t:'The call: your free first step',time:'15–20 minutes',ch:['Call'],
+  do:'Run your {free} while you talk (CM Automations runs the audit in the agency control centre). Let them tell you what the problem costs them.',
+  list:['Where are things now, and who handles it?','What happens when it goes wrong or gets missed?','What is one lost job or client worth to them?','Show the top three fixes','Ask: "Would you like help putting this in place?"'],
   msgs:[{k:'SMS after the call',x:'Thanks for your time today, {first}. As promised, I\'ll send the plan for {biz} over by the end of the day.'}],
   up:'They want the fixes put in place',stuck:'B'},
  {t:'Send the proposal',time:'Same day as the call',ch:['Email','SMS'],
-  do:'Turn the audit into a proposal from the agency control centre. Keep it to their three problems, what you will set up and the price.',
-  msgs:[{k:'Email',x:'Subject: Your plan for {biz}\n\nHi {first},\n\nGreat speaking today. Here\'s the plan we talked about: {proposal link}\n\nIn short, we\'d sort out:\n1. {fix 1}\n2. {fix 2}\n3. {fix 3}\n\nAny questions, just reply or text me.\n\n{me}'},
+  do:'Turn the call into a proposal the same day. Keep it to their three problems, what you will do about each, the price, and one real result.',
+  msgs:[{k:'Email',x:'Subject: Your plan for {biz}\n\nHi {first},\n\nGreat speaking today. Here\'s the plan we talked about: {proposal link}\n\nIn short, we\'d sort out:\n1. {fix 1}\n2. {fix 2}\n3. {fix 3}\n\nFor a sense of what to expect: {proof}.\n\nAny questions, just reply or text me.\n\n{me}'},
    {k:'SMS',x:'Just sent the plan over by email, {first}. Have a look when you\'ve got 5 minutes and text me with any questions.'}],
   up:'They open it',stuck:'A'},
  {t:'Follow up and answer questions',time:'Day 1, 3, 7',ch:['SMS','Email','Call'],
   do:'Stay helpful, not pushy. Answer what is holding them back.',
-  list:['"Too expensive": compare it to what one lost job or client a month costs them','"Need to think": ask what they want to think through, and answer it now','"Not the right time": ask when would be, and book that check-in','"Already have something": ask what it does not do for them'],
+  list:['"Too expensive": compare it to what one lost job or client a month costs them, and share your result: {proof}','"Need to think": ask what they want to think through, and answer it now','"Not the right time": ask when would be, and book that check-in','"Already have something": ask what it does not do for them'],
   msgs:[{k:'Day 1 SMS',x:'Hi {first}, did the plan make sense? Anything you\'d change?'},
    {k:'Day 3 SMS',x:'Hi {first}, any questions about the plan I can answer? Happy to jump on a quick call.'},
    {k:'Day 7 email',x:'Subject: Closing the loop\n\nHi {first},\n\nI don\'t want to keep chasing, so I\'ll leave it here. If sorting out {pain} is still on your list, just reply "yes" and I\'ll get you started this week.\n\nEither way, it was great getting to know {biz}.\n\n{me}'}],
   up:'They say yes',stuck:'B'},
  {t:'Client signed',time:'Welcome',ch:['SMS','Email'],cls:'goal',
-  do:'Mark the deal as won. The system creates their business account and you start onboarding.',
+  do:'Mark the deal as won and start onboarding. Then keep the flow turning: after their first win, ask for a referral and a review. Every referral starts at box 4 as the warmest lead you can get.',
+  list:['Day 1: welcome message and first steps','First win: send them the result and say thank you','Same week: ask for a referral and a review'],
   msgs:[{k:'SMS',x:'Welcome aboard, {first}! Really looking forward to this. I\'ll send your first steps by email now.'},
-   {k:'Email',x:'Subject: Welcome to CM Automations, {first}\n\nHi {first},\n\nThrilled to be working with {biz}.\n\nHere\'s what happens next:\n1. Your login is on its way\n2. We book a 30-minute setup call\n3. The first fix is live within the week\n\n{me}'}]}
+   {k:'Email',x:'Subject: Welcome to {yourbiz}, {first}\n\nHi {first},\n\nThrilled to be working with {biz}.\n\nHere\'s what happens next:\n1. Your welcome pack is on its way\n2. We book a 30-minute kick-off call\n3. We start on the first fix this week\n\n{me}'},
+   {k:'Referral ask (after their first win)',x:'So glad that\'s working, {first}! Quick favour: do you know one other business owner like you who\'d want the same? A name and number is all I need, and I\'ll mention you sent me.'},
+   {k:'Review ask',x:'One more small thing, {first}: would you leave us a quick review? It really helps. {review link}'}]}
 ];
 
-const CRM=['Deal: New · tag found','Deal: New · tag with their niche','Deal: New · tag warming','Deal: New · tag opened','Deal: New · tag talking','Deal: New · tag value-sent','Deal: New · tag nurture','Deal: Qualified · tag audit-offered','Deal: Qualified · tag audit-booked','Deal: Qualified · tag audit-done','Deal: Proposal','Deal: Negotiation','Deal: Won'];
-const AUTO=['A form or import adds the contact and creates a task to research them','The niche tag fills the message templates','A daily task lists everyone tagged warming to engage with','Keep the send personal. Auto-create a task if there is no reply in 2 days (branch A)','Every reply is logged on the contact timeline','A check-in task 2 days after the video is sent','A recurring check-in task every 5 days while tagged nurture','A follow-up task the next day if they have not answered','The booking page sends the confirmation and reminders the day before and 2 hours before','The audit tool scores it and builds the proposal','Proposal accepted online moves the deal on; follow-up tasks for day 1, 3 and 7','Day 1, 3 and 7 follow-ups as tasks or scheduled messages','Deal won sends the welcome and sets up their business account'];
+const CRM=['Deal: New · tag found','Deal: New · tag with their niche','Deal: New · tag warming','Deal: New · tag opened','Deal: New · tag talking','Deal: New · tag value-sent','Deal: New · tag nurture','Deal: Qualified · tag call-booked','Deal: Qualified · tag call-done','Deal: Proposal','Deal: Negotiation','Deal: Won'];
+const AUTO=['A form or import adds the contact and creates a task to research them','The niche tag fills the message templates','A daily task lists everyone tagged warming to engage with','Keep the send personal. Auto-create a task if there is no reply in 2 days (branch A)','Every reply is logged on the contact timeline','A check-in task 2 days after the video is sent','A recurring check-in task every 5 days while tagged nurture','The booking page sends the confirmation and reminders the day before and 2 hours before; a task the next day if they have not booked','The audit tool scores it and builds the proposal','Proposal accepted online moves the deal on; follow-up tasks for day 1, 3 and 7','Day 1, 3 and 7 follow-ups as tasks or scheduled messages','Deal won sends the welcome; a task to ask for a referral and review after the first win'];
 const BEST={general:['Wherever they post most','Weekday mornings or early evening'],trades:['Text or WhatsApp','Early evening, 6 to 8pm, after jobs'],coaching:['Instagram or LinkedIn DM, then email','Weekday mid-mornings'],fitness:['Instagram DM, then WhatsApp','Mid-morning or early afternoon, between sessions'],beauty:['Instagram DM, then WhatsApp','Their quiet or closed day'],hospitality:['Instagram DM or email','2 to 4pm, between lunch and dinner service'],ecommerce:['Email or Instagram DM','Weekday mornings'],property:['Email or LinkedIn, then a call','Weekday mornings before viewings'],agency:['LinkedIn DM or email','Tuesday to Thursday mornings'],software:['LinkedIn DM or email','Tuesday to Thursday mornings']};
 
 const ENTRY=[
  {t:'Found them by research',go:'Start at box 1',n:'Cold until they have seen you. Do the warm-up in box 3 before any message.'},
  {t:'They liked, commented on or followed our content',go:'Start at box 4',n:'They already know you. Open with what they engaged with.',msgs:[{k:'DM',x:'Hi {first}, thanks for the comment on my post about {topic}. Is that something you deal with at {biz} too?'}]},
- {t:'Referral from someone they know',go:'Start at box 4',n:'The warmest lead there is. Name who sent you in the first line.',msgs:[{k:'SMS / email',x:'Hi {first}, it\'s {me}. {referrer} suggested I get in touch, as I\'ve been helping them with how enquiries come in. Would you be up for a quick chat sometime?'}]},
+ {t:'Referral from someone they know',go:'Start at box 4',n:'The warmest lead there is. Name who sent you in the first line.',msgs:[{k:'SMS / email',x:'Hi {first}, it\'s {me}. {referrer} suggested I get in touch, as I\'ve been helping them with {offer}. Would you be up for a quick chat sometime?'}]},
  {t:'Met in person or at an event',go:'Start at box 4',n:'Message within 24 hours while they remember you.',msgs:[{k:'SMS / DM',x:'Hi {first}, it\'s {me}. Great to meet you at {event}. You mentioned {something they said}, so I had a thought about it. Fancy a quick chat this week?'}]},
  {t:'They messaged us or filled in a form',go:'Start at box 5',n:'Reply within 5 minutes if you can. Speed wins these.',msgs:[{k:'SMS',x:'Hi {first}, it\'s {me}, thanks for getting in touch. So I can help properly, what\'s the main thing you want sorted at {biz}?'}]},
  {t:'Old lead or past contact gone quiet',go:'Start at box 7',n:'Reopen the conversation with something new, not "just checking in".',msgs:[{k:'SMS / email',x:'Hi {first}, it\'s {me}. It\'s been a while! I\'ve been helping a few {niche} businesses with {pain} lately and thought of {biz}. How are things going?'}]}
 ];
 const REPLY=[
  {t:'"Who is this?" or "How did you get my number?"',n:'Be honest straight away and offer to stop.',msgs:[{k:'Reply',x:'Sorry {first}, I should have been clearer! I\'m {me}. I found {biz} on {where} and liked what I saw. Happy to leave it there if you\'d rather I didn\'t message.'}]},
- {t:'"How much is it?" (before the audit)',n:'Do not give a price before you know what they need. Turn it into the audit.',msgs:[{k:'Reply',x:'Fair question! It depends what {biz} actually needs, so I don\'t want to guess. The free 15-minute audit tells us exactly, and I\'ll give you a proper price at the end. Want me to send a couple of times?'}]},
+ {t:'"How much is it?" (early on)',n:'Do not give a price before you know what they need. Turn it into your free first step.',msgs:[{k:'Reply',x:'Fair question! It depends what {biz} actually needs, so I don\'t want to guess. The {free} tells us exactly, and I\'ll give you a proper price at the end. Want me to send a couple of times?'}]},
  {t:'"Send me some info"',n:'Ask one question first so what you send is about them.',msgs:[{k:'Reply',x:'Will do. So I send the right thing: is it {pain} you want sorted, or something else?'}]},
  {t:'"I\'m busy right now"',n:'Respect it, agree a time, and set a task for that day.',msgs:[{k:'Reply',x:'No problem at all, {first}. When\'s a better week for a quick chat? I\'ll drop you a line then.'}]},
  {t:'"Not interested"',n:'Thank them and go to branch C.',msgs:[{k:'Reply',x:'No worries, {first}, thanks for letting me know. If anything changes, you know where I am.'}]},
@@ -266,12 +286,14 @@ try{Object.assign(st,JSON.parse(localStorage.getItem('wcf')||'{}'))}catch(e){}
 if(!NICHES[st.niche])st.niche='general';
 const save=()=>{try{localStorage.setItem('wcf',JSON.stringify(st))}catch(e){}};
 
-function vals(){const n=NICHES[st.niche];return{first:st.first||'',biz:st.biz||'',me:st.me||'',niche:n.l.toLowerCase(),pain:n.pain,fix:n.fix,hook:n.hook}}
+const DEF={yourbiz:'CM Automations',offer:'how enquiries get answered and followed up',free:'free 15-minute audit',question:'how do most new enquiries come in for you at the moment?',proof:''};
+const MINE=['yourbiz','offer','free','question','proof','pain','fix'];
+function vals(){const n=NICHES[st.niche];const g=k=>st[k]!=null&&st[k]!==''?st[k]:DEF[k];return{first:st.first||'',biz:st.biz||'',me:st.me||'',niche:st.niche==='general'?'small':n.l.toLowerCase(),pain:st.pain||n.pain,fix:st.fix||n.fix,hook:n.hook,yourbiz:g('yourbiz'),offer:g('offer'),free:g('free'),question:g('question'),proof:st.proof||''}}
 const fill=x=>{const v=vals();return x.replace(/\{([^}]+)\}/g,(m,k)=>v[k]||m)};
 function showMsg(x){const v=vals();let out='',last=0;const re=/\{([^}]+)\}/g;let m;while(m=re.exec(x)){out+=esc(x.slice(last,m.index));out+=v[m[1]]?esc(v[m[1]]):'<mark>{'+esc(m[1])+'}</mark>';last=re.lastIndex}return out+esc(x.slice(last))}
 
 const msgHtml=(ms,id)=>ms.map((m,i)=>`<div class="msg"><div class="mh"><span>${esc(m.k)}${/SMS|Day \d (SMS)|Reply|DM|Comment/.test(m.k)&&!/Email|email|Voice/.test(m.k)?`<span class="cnt">${fill(m.x).length} characters</span>`:''}</span><button data-c="${id}-${i}">Copy</button></div><div class="mb">${showMsg(m.x)}</div></div>`).join('');
-const nicheHtml=()=>{const n=NICHES[st.niche];return`<div class="niches">${Object.entries(NICHES).map(([k,o])=>`<button data-n="${k}" aria-pressed="${k===st.niche}">${esc(o.l)}</button>`).join('')}</div>
+const nicheHtml=()=>{const n=Object.assign({},NICHES[st.niche]);const v=vals();n.pain=v.pain;n.fix=v.fix;return`<div class="niches">${Object.entries(NICHES).map(([k,o])=>`<button data-n="${k}" aria-pressed="${k===st.niche}">${esc(o.l)}</button>`).join('')}</div>
  <div class="nd"><div><b>Look for:</b> ${esc(n.notice)}</div><div><b>Their likely pain:</b> ${esc(n.pain)}</div><div><b>Quick win to offer:</b> ${esc(n.fix)}</div><div><b>Compliment:</b> ${esc(n.hook)}</div><div><b>Best channel:</b> ${esc(BEST[st.niche][0])}</div><div><b>Best time to message:</b> ${esc(BEST[st.niche][1])}</div></div>`};
 const arrow=`<svg viewBox="0 0 22 34" aria-hidden="true"><path d="M11 33V5M3 12l8-9 8 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const stuckTxt={A:'No reply → branch A',B:'Not now → branch B',C:'Not a fit → branch C'};
@@ -280,8 +302,8 @@ function render(){
  $('lad').innerHTML=S.map((s,i)=>`<section class="card ${s.cls||''}" id="s${i+1}">
   <div class="hd"><div class="num">${i+1}</div><div><h2>${esc(s.t)}</h2>
   <div class="meta"><span class="chip t">${esc(s.time)}</span>${s.ch.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div></div></div>
-  <p>${esc(s.do)}</p>
-  ${s.list?`<ul>${s.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}
+  <p>${showMsg(s.do)}</p>
+  ${s.list?`<ul>${s.list.map(l=>`<li>${showMsg(l)}</li>`).join('')}</ul>`:''}
   ${s.niche?nicheHtml():''}
   ${s.stuck?`<div class="stuck"><b>If it stalls:</b> ${stuckTxt[s.stuck]}</div>`:''}
   <div class="info"><span><b>CRM:</b> ${esc(CRM[i])}</span><span><b>Automate:</b> ${esc(AUTO[i])}</span></div>
@@ -295,10 +317,14 @@ function findMsg(key){const[a,i]=key.split('-');if(a[0]==='b')return BR[a[1]][+i
 
 $('niche').innerHTML=Object.entries(NICHES).map(([k,o])=>`<option value="${k}">${esc(o.l)}</option>`).join('');
 for(const k of['niche','first','biz','me'])$(k).value=st[k];
+const fillMine=()=>{for(const k of MINE){$(k).value=st[k]!=null?st[k]:(DEF[k]||'')}const n=NICHES[st.niche];$('pain').placeholder=n.pain;$('fix').placeholder=n.fix};
+fillMine();
+for(const k of MINE)$(k).addEventListener('input',e=>{st[k]=e.target.value;save();render()});
+$('reset').addEventListener('click',()=>{for(const k of MINE)delete st[k];save();fillMine();render()});
 for(const k of['first','biz','me'])$(k).addEventListener('input',e=>{st[k]=e.target.value.trim();save();render()});
-$('niche').addEventListener('change',e=>{st.niche=e.target.value;save();render()});
+$('niche').addEventListener('change',e=>{st.niche=e.target.value;save();fillMine();render()});
 document.addEventListener('click',e=>{
- const n=e.target.closest('[data-n]');if(n){st.niche=n.dataset.n;$('niche').value=st.niche;save();render();return}
+ const n=e.target.closest('[data-n]');if(n){st.niche=n.dataset.n;$('niche').value=st.niche;save();fillMine();render();return}
  const c=e.target.closest('[data-c]');if(c){const t=fill(findMsg(c.dataset.c));
   const done=()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy',1500)};
   try{navigator.clipboard.writeText(t).then(done,()=>{c.textContent='Select & copy';sel(c)})}catch(err){sel(c)}}
