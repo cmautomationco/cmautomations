@@ -166,7 +166,7 @@ aside h3{font-size:19px;font-weight:800}
     </ul></div>
   </aside>
 </div>
-<div class="foot"><p>Messages are starting drafts to sharpen as real replies come in. Timings, channels and times of day are starting points: test them and adjust.</p><p><b>Version 3, 9 Dec 2026:</b> down to 12 boxes (offering the free first step and booking it are now one step), added "Make it yours" so the flow can be tailored to any client's business, a real-result line in the nurture, proposal and objection messages, and a referral and review loop at the top that feeds new leads back in at box 4.<br><b>Version 2, 8 Dec 2026:</b> added where-they-come-in entry points, a reply playbook, rules for every message, the CRM stage and what to automate on every box, best channel and time per niche, a voice note option and text length counts.<br><b>Version 1, 7 Dec 2026:</b> first build: 13 boxes, 9 niches, branches A to C.</p></div>
+<div class="foot"><p>Messages are starting drafts to sharpen as real replies come in. Timings, channels and times of day are starting points: test them and adjust.</p><p><b>Version 3.1, 11 Dec 2026:</b> reworded three messages so every niche's problem reads naturally.<br><b>Version 3, 9 Dec 2026:</b> down to 12 boxes (offering the free first step and booking it are now one step), added "Make it yours" so the flow can be tailored to any client's business, a real-result line in the nurture, proposal and objection messages, and a referral and review loop at the top that feeds new leads back in at box 4.<br><b>Version 2, 8 Dec 2026:</b> added where-they-come-in entry points, a reply playbook, rules for every message, the CRM stage and what to automate on every box, best channel and time per niche, a voice note option and text length counts.<br><b>Version 1, 7 Dec 2026:</b> first build: 13 boxes, 9 niches, branches A to C.</p></div>
 
 <script>
 {
@@ -206,7 +206,7 @@ const S=[
   do:'Listen more than you talk. Ask about their week, their busy times and where things get stuck. You are looking for one real problem, in their words.',
   list:['What is working well for them right now?','Where does it get stuck or take too long when they are busy?','If they could fix one thing this month, what would it be?'],
   msgs:[{k:'SMS / DM',x:'That makes sense. When you\'re flat out, what\'s the bit that gets stuck or takes up the most time?'},
-   {k:'Email',x:'Subject: Re: Quick one about {biz}\n\nThanks {first}, really helpful.\n\nOut of interest, when things get busy, what\'s the bit that slips? A lot of {niche} businesses tell me {pain} is the thing that quietly costs them the most.\n\n{me}'}],
+   {k:'Email',x:'Subject: Re: Quick one about {biz}\n\nThanks {first}, really helpful.\n\nOut of interest, when things get busy, what\'s the bit that slips? A lot of {niche} businesses tell me the thing that quietly costs them the most is {pain}.\n\n{me}'}],
   up:'They have named a problem',stuck:'A'},
  {t:'Give value first',time:'1–2 days later',ch:['SMS','Email','Video'],
   do:'Send one free, specific fix for the problem they named. A 2-minute screen recording made for them works best.',
@@ -220,7 +220,7 @@ const S=[
   up:'They ask a question about how it works, or say they need help',stuck:'B'},
  {t:'Offer the free first step and book it',time:'When they show interest',ch:['SMS','Email'],
   do:'Offer your {free}. Make it easy to say yes, make clear there is no hard sell, and send the booking link in the same message so there is no back and forth. The booking page sends the confirmation and the reminders.',
-  msgs:[{k:'SMS / DM',x:'{first}, if it\'s useful I can do a {free} for {biz}, so you can see exactly where {pain} is costing you. No pitch unless you ask. Grab any slot that suits: {booking link}'},
+  msgs:[{k:'SMS / DM',x:'{first}, if it\'s useful I can do a {free} for {biz}, so you can see the top three fixes for {pain}. No pitch unless you ask. Grab any slot that suits: {booking link}'},
    {k:'Email',x:'Subject: A {free} for {biz}?\n\nHi {first},\n\nWould it help if I did a {free} for {biz}? You\'d come away with the top three fixes for {pain}, whether we work together or not.\n\nIf so, pick any time that suits here: {booking link}\n\n{me}'},
    {k:'SMS once booked',x:'Brilliant, you\'re booked in, {first}. You\'ll get a reminder the day before. Looking forward to it.'}],
   up:'The call is booked and confirmed',stuck:'B'},
@@ -273,7 +273,7 @@ const REPLY=[
 
 const BR={
  A:[{k:'Day 2',x:'Hi {first}, just floating this back up in case it got buried. No rush.'},
-    {k:'Day 5',x:'Hi {first}, I know you\'re busy, so a yes or no is fine: is {pain} something you deal with at {biz}?'},
+    {k:'Day 5',x:'Hi {first}, I know you\'re busy, so a yes or no is fine: do you ever deal with {pain} at {biz}?'},
     {k:'Day 10',x:'Last one from me, {first}. If now\'s not the time, no worries at all. I\'ll leave you to it.'}],
  B:[{k:'Monthly',x:'Hi {first}, one quick thing I\'ve seen work for {niche} businesses this month: {useful tip}. Hope things are going well at {biz}.'}],
  C:[{k:'Close',x:'Thanks for being straight with me, {first}. Sounds like this isn\'t a fit for {biz} right now, and that\'s fine. If you know another business owner who\'s struggling with {pain}, I\'d be grateful for an intro.'}]
