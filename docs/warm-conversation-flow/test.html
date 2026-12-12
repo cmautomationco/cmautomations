@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Testing Page</title>
+<meta name="claude:search" content="The testing page for the warm conversation flow. Each test run is a full set of SMS, DM and email messages for one niche, checked automatically for length, questions and gaps to fill, with a role-play phone thread showing how the conversation could go. Results are logged per message and copied back for the next rewrite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a lab notebook for the flow: practical, honest about what is tested and what is not yet proven.
+   IDEA: a test bench: the same 12 boxes on the left, a phone on the right playing the conversation out.
+   PICTURE: the phone thread, with each message sitting next to its automatic checks.
+   COLOUR and TYPE: same nautical blue and Figtree as the main page, with a yellow test band so it is never mistaken for it.
+   LAYOUT: test band + selectors, then boxes left and phone right; stacks to boxes then phone on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08131c);--ink:light-dark(#0b0f14,#e8eef3);--soft:light-dark(#5a6672,#9fb0bf);
+--blue:light-dark(#0a4f7e,#5fb3ea);--blue2:light-dark(#e8f2f9,#0f2534);--line:light-dark(#d5e3ee,#1d3a4f);--card:light-dark(#ffffff,#0c1c28);
+--ok:light-dark(#00754e,#3ed39a);--warn:light-dark(#9a5b00,#ffc861);--mark:light-dark(#fff1c2,#4a3c0a);--test:light-dark(#ffd84d,#d9b52c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{background:var(--test);color:#1a1400;padding:10px max(5vw,16px);font-weight:700;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
+.band a{color:#1a1400;min-height:44px;display:inline-flex;align-items:center}
+.top{background:var(--blue);color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) 22px}
+.top h1{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+.top p{margin:8px 0 16px;max-width:66ch;opacity:.92}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:10px 14px;align-items:end;max-width:1180px}
+.ctl label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.ctl input,.ctl select{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:0;background:#fff;color:#0b0f14;width:100%}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sum span{background:rgba(255,255,255,.14);border-radius:10px;padding:6px 12px;font-size:14px}
+.sum b{font-size:18px;margin-right:4px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px;padding:26px max(5vw,16px) 50px;max-width:1240px;margin:auto}
+.brief{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:18px}
+.brief h2{font-size:20px}.brief p{margin:6px 0 0}
+.brief .nd{margin-top:10px;background:var(--blue2);border-radius:12px;padding:10px 12px;font-size:15px}.nd div{margin:3px 0}
+.box{border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;background:var(--card)}
+.box.goal{border-color:var(--ok)}
+.hd{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.goal .num{background:var(--ok)}
+.hd h3{font-size:19px;font-weight:800;margin-top:4px}
+.box>p{margin:8px 0 0}
+.box ul{margin:8px 0 0;padding-left:20px}.box li{margin:3px 0}
+.msg{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;background:var(--blue2);padding:6px 6px 6px 12px;font-size:14px;font-weight:700}
+.mb{padding:10px 12px;white-space:pre-wrap;font-size:15px;overflow-wrap:anywhere}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px}
+.chk{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.chk span{font-size:13px;font-weight:600;border-radius:99px;padding:2px 9px;border:1.5px solid}
+.chk .y{color:var(--ok)}.chk .n{color:var(--warn)}
+.log{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
+.log button,.mh button{min-height:40px;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);border-radius:8px;padding:0 12px;font-weight:700;cursor:pointer;font-size:14px}
+.log button[aria-pressed=true]{background:var(--blue);color:#fff}
+.log input{flex:1 1 180px;min-height:40px;font-size:16px;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)}
+/* phone */
+aside{align-self:start;position:sticky;top:12px}
+.phone{border:10px solid #10161c;border-radius:38px;background:light-dark(#eef3f7,#0e1a24);height:min(720px,calc(100vh - 40px));display:flex;flex-direction:column;overflow:hidden}
+.ph{background:var(--card);padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px}
+.ph small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.th{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:84%;padding:8px 12px;border-radius:16px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.step{align-self:center;font-size:12px;color:var(--soft);font-weight:700;padding:4px 0}
+.ps{font-size:13px;color:var(--soft);margin:10px 4px 0}
+.how{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 50px}
+.how h2{font-size:24px;margin-bottom:8px}
+.how ol{padding-left:22px;margin:0}.how li{margin:6px 0}
+.how .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.how .row button{min-height:44px;border:0;background:var(--blue);color:#fff;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer}
+.how .row button.alt{background:none;border:1.5px solid var(--blue);color:var(--blue)}
+.hist{margin-top:18px;font-size:15px}.hist td,.hist th{padding:6px 10px 6px 0;text-align:left;border-bottom:1px solid var(--line)}
+table{border-collapse:collapse;width:100%}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}.phone{height:560px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band"><span>Testing page: messages here are being tested and are not in the main flow yet</span><a href="index.html">← Back to the main flow</a></div>
+<header class="top">
+  <h1 id="title">Test 1: health and fitness</h1>
+  <p id="aim"></p>
+  <p style="margin-top:-8px;font-size:14px">The names filled in below are a made-up sample lead. Type a real lead's details over them.</p>
+  <div class="ctl">
+    <label>Test run<select id="run"></select></label>
+    <label>Type of business<select id="sub"></select></label>
+    <label>Their first name<input id="first" autocomplete="off"></label>
+    <label>Their business<input id="biz" autocomplete="off"></label>
+    <label>Your name<input id="me" autocomplete="off"></label>
+  </div>
+  <div class="sum" id="sum"></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <div class="brief" id="brief"></div>
+    <div id="boxes"></div>
+  </main>
+  <aside>
+    <div class="phone" aria-label="Role-play conversation">
+      <div class="ph" id="phHead"></div>
+      <div class="th" id="thread"></div>
+    </div>
+    <p class="ps">The lead's replies in this phone are role-play, written to test how the flow reads end to end. They are not real replies.</p>
+  </aside>
+</div>
+
+<section class="how">
+  <h2>How to test with this page</h2>
+  <ol>
+    <li>Pick the test run and the type of business. Put in a real lead's name and business, or leave the sample ones.</li>
+    <li>Read the messages next to the phone. Check every one passes its checks, and fill in anything highlighted.</li>
+    <li>Send them for real, one lead at a time. Log each one: Sent, Replied or No reply, plus a short note of what they said.</li>
+    <li>Press "Copy results" and paste them to Claude. Messages that win move to the main flow; ones that do not get rewritten here.</li>
+  </ol>
+  <div class="row"><button id="copy" type="button">Copy results</button><button id="clear" class="alt" type="button">Clear this run's log</button></div>
+  <p id="copyMsg" class="ps" role="status"></p>
+  <table class="hist stack"><thead><tr><th>Test</th><th>Started</th><th>Niche</th><th>Status</th></tr></thead><tbody id="hist"></tbody></table>
+</section>
+
+<script>
+{
+const SUB={
+ gym:{l:'Gym owner or manager',place:'gym',hook:'the member shout-outs you have been posting',pain:'free-pass and trial sign-ups that never turn into members',fix:'an instant text to every free-pass sign-up, a check-in after their first visit, and an offer the day before the pass runs out',worth:'one new member over a year',who:'gym owner',sample:{first:'Jordan',biz:'Ironworks Gym'},q:'when someone signs up for a free pass or asks about joining, what happens next?',q2:'Out of every ten people who try {biz}, roughly how many end up joining?',audit:'how new sign-ups turn into members',f1:'Every enquiry and free-pass sign-up gets an instant reply and a booking link',f2:'Every new joiner gets a welcome, a check-in after their third visit and a nudge if they go quiet',f3:'Members who stop coming get a friendly win-back message before they cancel'},
+ pt:{l:'Personal trainer or PT studio',place:'studio',hook:'the client progress you have been sharing',pain:'people asking about sessions and then going quiet',fix:'a three-message follow-up after every enquiry and consultation, so interested people actually book',worth:'one new client on a block of sessions',who:'PT',sample:{first:'Priya',biz:'Priya Strength Coaching'},q:'when someone asks about sessions, what happens next?',q2:'Out of every ten people who ask about sessions, roughly how many end up booking?',audit:'how enquiries turn into booked clients',f1:'Every enquiry gets an instant reply with a link to book a consultation',f2:'Everyone who has a consultation gets a three-message follow-up so they book a block',f3:'Clients near the end of a block get a reminder to rebook before they drift'},
+ classes:{l:'Yoga, Pilates or classes studio',place:'studio',hook:'your class videos',pain:'empty spots and late cancellations in classes',fix:'a waitlist text that offers a spot the moment someone cancels, plus a reminder the night before',worth:'a full class every week',who:'studio owner',sample:{first:'Mia',biz:'Flow Pilates Studio'},q:'when someone cancels late, what happens to that spot?',q2:'In a normal week, roughly how many spots go empty from late cancellations?',audit:'how bookings and cancellations are handled',f1:'A waitlist that texts the next person the moment a spot opens',f2:'A reminder the night before every class, with an easy way to cancel in time',f3:'A welcome and a check-in for every new member so they keep coming'},
+ wellness:{l:'Wellness: spa, physio, nutrition or holistic',place:'practice',hook:'the advice you share on your page',pain:'clients who book once and never rebook',fix:'an automatic rebook reminder sent when their next session is due, with a link to book',worth:'a client who rebooks every month',who:'practice owner',sample:{first:'Ollie',biz:'Restore Physio'},q:'when a client finishes a session, what happens about booking the next one?',q2:'Out of every ten new clients, roughly how many come back for a second session?',audit:'how clients get rebooked',f1:'A rebook reminder sent when each client\'s next session is due',f2:'An instant reply to every enquiry with a link to book',f3:'A friendly check-in for clients who have not been back in a while'}
+};
+
+const RUNS=[{id:'t1',t:'Test 1: health and fitness',date:'12 Dec 2026',niche:'Health & fitness',status:'Running',
+ aim:'A full set of messages written for health and fitness businesses: gyms, PTs, class studios and wellness. Timed for December, so the nurture leans on the January rush.',
+ 
+ brief:{find:'Google Maps for gyms and studios near you, Instagram location tags, local fitness Facebook groups, and anyone who has engaged with our posts.',look:'A free pass or trial offer, "DM to join", reviews that mention no reply, a timetable but no online booking.'},
+ boxes:[
+ {t:'Find the lead',do:'Look in the places below. Pick businesses that are active (posted in the last two weeks) and show a sign of losing people between enquiry and joining.',list:['Add them to the CRM tagged health-fitness and with the type of business','Note one specific thing to mention: a post, a new class, a member shout-out']},
+ {t:'Pick their lane',do:'Choose the type of business at the top. The problem, the quick win and the compliment change to fit a gym, a PT, a class studio or a wellness practice.'},
+ {t:'Warm up',do:'Follow, then comment on two or three posts over two or three days. Real comments about their members or classes, not "great post".',msgs:[{k:'Comment',x:'Love {hook}, {first}. You can tell the community at {biz} is a big part of it.',as:'me'}]},
+ {t:'First touch',do:'One true compliment and one easy question about what happens after someone shows interest.',
+  msgs:[{k:'DM',x:'Hi {first}, it\'s {me} from CM Automations. I\'ve been following {biz} for a bit and love {hook}. Quick question: {q}',as:'me',reply:'Hey! Yeah that\'s me. Honestly, they come in once and we hope they come back.'},
+   {k:'Email',x:'Subject: Quick question about {biz}\n\nHi {first},\n\nI\'ve been following {biz} for a while and {hook} stood out.\n\nI\'m with CM Automations. We help health and fitness businesses with how enquiries and new sign-ups get followed up. Not selling anything today. I\'m just curious: {q}\n\nCheers,\n{me}'}]},
+ {t:'Get them talking',do:'Find the gap between "interested" and "joined", in their words.',list:['How do new people find them: walk-ins, website, Instagram, referrals?','What happens during a free pass or after a consultation?','Out of ten who try it, roughly how many join?','When are their busiest and quietest months?'],
+  msgs:[{k:'DM',x:'Makes sense. {q2}',as:'me',reply:'Maybe three or four? Never really counted to be honest.'},
+   {k:'DM follow-on',x:'That\'s really common. Is that mostly people who go quiet after the first time, or ones who never come in at all?',as:'me',reply:'After the first time mostly. They love it, then life gets in the way.'}]},
+ {t:'Give value first',do:'Send one fix for the gap they just described, made for them. A 2-minute screen recording is best.',
+  msgs:[{k:'DM',x:'Had a thought after our chat, {first}. A simple fix for {pain} is {fix}. I recorded a 2-minute video of how it would look for {biz}: {video link}. No strings.',as:'me',reply:'That\'s actually really useful, cheers.'},
+   {k:'Email',x:'Subject: A 2-minute idea for {biz}\n\nHi {first},\n\nYou mentioned {pain}. Here\'s one thing that helps straight away: {fix}.\n\nQuick video showing how it would work for {biz}: {video link}\n\nUse it whether or not we ever work together.\n\n{me}'}]},
+ {t:'Nurture: the January rush',do:'December into January is the biggest sign-up window of the year in fitness. Help them get ready for it. No pitch.',
+  msgs:[{k:'DM',x:'Hi {first}, January\'s nearly here. Want a quick checklist so none of the New Year sign-ups at {biz} slip through?',as:'me',reply:'Go on then, January is mental for us.'},
+   {k:'Checklist (send as a message or email)',x:'Three things that keep January joiners coming back:\n1. A welcome text the same day they sign up, with their first class or session booked.\n2. A check-in after their third visit: "How are you finding it?"\n3. A friendly nudge if they haven\'t been in for 10 days, before they quietly cancel.',as:'me'}]},
+ {t:'Offer the free audit and book it',do:'They have engaged twice. Offer the 15-minute audit with the booking link in the same message.',
+  msgs:[{k:'DM',x:'{first}, if it\'s useful I can do a free 15-minute audit of {audit} at {biz} before January. No pitch unless you ask. Grab any slot: {booking link}',as:'me',reply:'Booked Thursday at 2.'},
+   {k:'Once booked',x:'Brilliant, see you Thursday, {first}. You\'ll get a reminder the day before.',as:'me'}]},
+ {t:'The audit call',do:'15 to 20 minutes. Let them work out what the gap costs them.',list:['Where do enquiries come in, and who answers them?','What happens after the first visit or session?','What is {worth} worth to them?','How many clients or members quietly stop coming each month?','Show the top three fixes, then ask: "Would you like help putting this in place before January?"'],
+  msgs:[{k:'Text after the call',x:'Thanks for today, {first}. I\'ll send the plan for {biz} over by the end of the day so it\'s ready before January.',as:'me'}]},
+ {t:'Send the proposal',do:'Same day. Three fixes in their words, the price, and one real result.',
+  msgs:[{k:'Email',x:'Subject: Your January plan for {biz}\n\nHi {first},\n\nGreat speaking today. Here\'s the plan: {proposal link}\n\nIn short:\n1. {f1}\n2. {f2}\n3. {f3}\n\nFor a sense of what to expect: {proof}.\n\nAny questions, just text me.\n\n{me}'},
+   {k:'Text',x:'Just emailed the plan over, {first}. Have a look when you get 5 minutes.',as:'me',reply:'Looks good. What if we\'re too busy to set it up in January?'}]},
+ {t:'Follow up and answer questions',do:'Answer what is holding them back. Health and fitness objections first.',list:['"Too busy with January": that is why it matters now; we do the setup, it takes about an hour of their time','"The front desk handles it": the system backs the desk up when it is busy, after hours and on days off','"We tried an app before": ask what it did not do, and show how this is different','"Too expensive": compare it to {worth}'],
+  msgs:[{k:'Reply to "too busy"',x:'That\'s exactly why it\'s worth doing now, {first}. We do the setup. You\'d need about an hour with me this week, and it runs on its own through January.',as:'me',reply:'Fair enough. Let\'s do it.'},
+   {k:'Day 3 text (if quiet)',x:'Hi {first}, any questions on the plan I can answer? Happy to jump on a quick call.'},
+   {k:'Day 7 email (if still quiet)',x:'Subject: Closing the loop\n\nHi {first},\n\nI don\'t want to keep chasing, so I\'ll leave it here. If sorting out {pain} before January is still on your list, just reply "yes" and we\'ll get started this week.\n\n{me}'}]},
+ {t:'Client signed',goal:true,do:'Welcome them, then after the first January win, ask for a referral. Health and fitness owners know each other: PTs, studios, physios.',
+  msgs:[{k:'Text',x:'Welcome aboard, {first}! Looking forward to a big January at {biz}. First steps coming by email now.',as:'me',reply:'Cheers! Excited for this.'},
+   {k:'Referral ask (after the first win)',x:'So glad January\'s going well, {first}! Do you know another {who} who\'d want the same? A name and number is all I need, and I\'ll mention you sent me.',as:'me'}]}
+ ]}];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={run:'t1',sub:'gym'},LOG={};
+try{Object.assign(st,JSON.parse(localStorage.getItem('wcf-test')||'{}'));LOG=JSON.parse(localStorage.getItem('wcf-test-log')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('wcf-test',JSON.stringify(st));localStorage.setItem('wcf-test-log',JSON.stringify(LOG))}catch(e){}};
+const run=()=>RUNS.find(r=>r.id===st.run)||RUNS[0];
+if(!SUB[st.sub])st.sub='gym';
+
+function vals(){const r=run(),u=SUB[st.sub],k=r.id;const g=f=>(st[k+f]?st[k+f]:u.sample[f])||'';const v={first:g('first'),biz:g('biz'),me:st[k+'me']||'',hook:u.hook,pain:u.pain,fix:u.fix,worth:u.worth,who:u.who,audit:u.audit,f1:u.f1,f2:u.f2,f3:u.f3,q:u.q};v.q2=u.q2.replace('{biz}',v.biz||'{biz}');return v}
+const fill=x=>{const v=vals();return x.replace(/\{([^}]+)\}/g,(m,k)=>v[k]||m)};
+function show(x){const v=vals();let o='',l=0,m;const re=/\{([^}]+)\}/g;while(m=re.exec(x)){o+=esc(x.slice(l,m.index))+(v[m[1]]?esc(v[m[1]]):'<mark>{'+esc(m[1])+'}</mark>');l=re.lastIndex}return o+esc(x.slice(l))}
+
+// automatic checks on each message
+const PITCH=/\b(buy|discount|deal|sale|limited|special offer|act now|guarantee)\b/i;
+function checks(m,i){const t=fill(m.x),c=[];const text=!/email|checklist/i.test(m.k);
+ const gaps=(t.match(/\{[^}]+\}/g)||[]).length;
+ c.push(gaps?[0,gaps+' to fill in']:[1,'Nothing left to fill']);
+ if(text){const n=t.length;c.push(n<=160?[1,n+' characters: one text']:n<=320?[1,n+' characters: two texts']:[0,n+' characters: too long for a text'])}
+ const q=(t.match(/\?/g)||[]).length;c.push(q<=1?[1,q?'One question':'No question']:[0,q+' questions: ask one']);
+ c.push(PITCH.test(t)?[0,'Sounds like a pitch']:[1,'No hard sell']);
+ if(/\{first\}/.test(m.x))c.push([1,'Uses their name']);
+ if(i===3)c.push(/\{me\}/.test(m.x)?[1,'Says who you are']:[0,'Say who you are']);
+ return c}
+
+const RES=['Sent','Replied','No reply'];
+function box(b,i){const id=run().id;return`<section class="box${b.goal?' goal':''}" id="b${i+1}">
+ <div class="hd"><div class="num">${i+1}</div><h3>${esc(b.t)}</h3></div>
+ <p>${show(b.do)}</p>${b.list?`<ul>${b.list.map(l=>`<li>${show(l)}</li>`).join('')}</ul>`:''}
+ ${(b.msgs||[]).map((m,j)=>{const k=id+'-'+i+'-'+j,L=LOG[k]||{};return`<div class="msg"><div class="mh"><span>${esc(m.k)}</span><button data-copy="${i}-${j}">Copy</button></div>
+  <div class="mb">${show(m.x)}</div>
+  <div class="chk">${checks(m,i).map(([ok,t])=>`<span class="${ok?'y':'n'}">${ok?'✓':'!'} ${esc(t)}</span>`).join('')}</div>
+  <div class="log">${RES.map(r=>`<button data-log="${k}" data-r="${r}" aria-pressed="${L.r===r}">${r}</button>`).join('')}<input data-note="${k}" value="${esc(L.n||'')}" placeholder="What happened?" aria-label="Note for ${esc(m.k)}"></div></div>`}).join('')}
+ </section>`}
+
+function render(){const r=run(),u=SUB[st.sub],v=vals();
+ $('title').textContent=r.t;$('aim').textContent=r.aim;
+ for(const f of['first','biz','me'])if(document.activeElement!==$(f))$(f).value=v[f];
+ $('brief').innerHTML=`<h2>${esc(u.l)}</h2><p><b>Where to find them:</b> ${esc(r.brief.find)}</p><p><b>Look for:</b> ${esc(r.brief.look)}</p>
+  <div class="nd"><div><b>Their likely problem:</b> ${esc(u.pain)}</div><div><b>Quick win to offer:</b> ${esc(u.fix)}</div><div><b>Compliment:</b> ${esc(u.hook)}</div><div><b>Best channel and time:</b> Instagram DM, then WhatsApp; mid-morning or early afternoon, between sessions</div></div>`;
+ $('boxes').innerHTML=r.boxes.map(box).join('');
+ // phone thread
+ $('phHead').innerHTML=`${esc(v.first||'Lead')} · ${esc(v.biz||'')}<small>Role-play of boxes 3 to 12</small>`;
+ let th='';r.boxes.forEach((b,i)=>{const ms=(b.msgs||[]).filter(m=>m.as);if(!ms.length)return;th+=`<div class="step">Box ${i+1}: ${esc(b.t)}</div>`;
+  for(const m of ms){th+=`<div class="bub me">${show(m.x)}</div>`;if(m.reply)th+=`<div class="bub them">${esc(m.reply)}</div>`}});
+ $('thread').innerHTML=th;
+ // summary
+ let n=0,pass=0,s=0,rep=0;r.boxes.forEach((b,i)=>(b.msgs||[]).forEach((m,j)=>{n++;if(checks(m,i).every(c=>c[0]))pass++;const L=LOG[r.id+'-'+i+'-'+j];if(L&&L.r){s++;if(L.r==='Replied')rep++}}));
+ $('sum').innerHTML=`<span><b>${n}</b>messages</span><span><b>${pass}</b>pass every check</span><span><b>${s}</b>logged</span><span><b>${rep}</b>got a reply</span>`;
+ $('hist').innerHTML=RUNS.map(x=>`<tr><td>${esc(x.t)}</td><td>${esc(x.date)}</td><td>${esc(x.niche)}</td><td>${esc(x.status)}</td></tr>`).join('');
+}
+
+$('run').innerHTML=RUNS.map(r=>`<option value="${r.id}">${esc(r.t)}</option>`).join('');$('run').value=run().id;
+$('sub').innerHTML=Object.entries(SUB).map(([k,u])=>`<option value="${k}">${esc(u.l)}</option>`).join('');$('sub').value=st.sub;
+$('run').addEventListener('change',e=>{st.run=e.target.value;save();render()});
+$('sub').addEventListener('change',e=>{st.sub=e.target.value;save();render()});
+for(const f of['first','biz','me'])$(f).addEventListener('input',e=>{st[run().id+f]=e.target.value;save();render()});
+document.addEventListener('click',e=>{
+ const lg=e.target.closest('[data-log]');if(lg){const k=lg.dataset.log;LOG[k]=LOG[k]||{};LOG[k].r=LOG[k].r===lg.dataset.r?'':lg.dataset.r;LOG[k].at=new Date().toLocaleString('en-GB');save();render();return}
+ const cp=e.target.closest('[data-copy]');if(cp){const[i,j]=cp.dataset.copy.split('-').map(Number);copy(fill(run().boxes[i].msgs[j].x),cp)}
+});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.note;if(!k)return;LOG[k]=LOG[k]||{};LOG[k].n=e.target.value;save();render()});
+function copy(t,btn){const ok=()=>{const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1500)};
+ try{navigator.clipboard.writeText(t).then(ok,()=>{$('copyMsg').textContent='Copy was blocked here. Select the text and copy it yourself.'})}catch(err){$('copyMsg').textContent='Copy was blocked here. Select the text and copy it yourself.'}}
+$('copy').addEventListener('click',()=>{const r=run(),u=SUB[st.sub];let out=`${r.t} (${u.l})\n`;
+ r.boxes.forEach((b,i)=>(b.msgs||[]).forEach((m,j)=>{const L=LOG[r.id+'-'+i+'-'+j];if(L&&(L.r||L.n))out+=`\nBox ${i+1} ${b.t}, ${m.k}: ${L.r||'not marked'}${L.n?' – '+L.n:''}`}));
+ if(!/\nBox/.test(out))out+='\nNothing logged yet.';copy(out,$('copy'))});
+$('clear').addEventListener('click',()=>{const r=run();if($('clear').dataset.sure!=='1'){$('clear').dataset.sure='1';$('clear').textContent='Press again to clear';setTimeout(()=>{$('clear').dataset.sure='';$('clear').textContent="Clear this run's log"},3000);return}
+ for(const k of Object.keys(LOG))if(k.startsWith(r.id+'-'))delete LOG[k];$('clear').dataset.sure='';$('clear').textContent="Clear this run's log";save();render()});
+render();
+}
+</script>
+</body>
+</html>
